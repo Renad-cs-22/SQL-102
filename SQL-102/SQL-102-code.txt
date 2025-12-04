@@ -1,0 +1,86 @@
+SQL 102 project code ->
+
+-- إنشاء جدول للطلاب المتفوقين 
+
+CREATE TABLE Honor_Students AS
+SELECT *
+FROM Students
+WHERE gpa > 90;
+
+--    إنشاء جدول للطلاب الراسبين 
+
+CREATE TABLE Failed AS
+SELECT *
+FROM Students
+WHERE gpa < 60;
+
+-- أ عرض أسماء الطلاب التي تبدأ بحرف 
+
+SELECT student_name 
+FROM Students
+WHERE student_name LIKE 'أ%';
+
+ -- عرض أسماء الطلاب التي تحتوي على أربع خانات
+
+SELECT student_name
+FROM Students
+WHERE (LENGTH(student_name) - LENGTH(REPLACE(student_name, ' ', ''))) = 3;
+
+ -- معادلات على معدلات الطلاب 
+ 
+SELECT 
+    AVG(gpa) AS متوسط_المعدل,
+    MAX(gpa) AS أعلى_معدل,
+    MIN(gpa) AS أقل_معدل
+FROM Students;
+
+-- حصر أسماء الطلاب المتفوقين في المستوى الخامس والحاصلين على معدل 100
+
+SELECT student_name
+FROM Students
+WHERE level = 5 AND gpa = 100;
+
+ -- عرض الطلاب في المستوى الثاني وأعمارهم بين 16 و 19 سنة
+
+SELECT student_name, birth_date
+    FROM Students
+    WHERE level = 2
+  AND ( (STRFTIME('%Y','now') - STRFTIME('%Y', birth_date)) BETWEEN 16 AND 19 );
+
+
+ -- عرض عدد الطلاب في المستوى 2
+
+SELECT COUNT(*) AS عدد_طلاب_المستوى_الثاني
+FROM Students
+WHERE level = 2;
+
+ -- استعراض مسارات الطلاب بدون تكرار
+
+SELECT DISTINCT track
+FROM Students;
+
+-- عرض أسماء المواد بالأحرف الكبيرة
+
+SELECT UPPER(subject_name) AS SUBJECT_NAME
+FROM Subjects;
+
+-- عرض المتوسط الحسابي للمعدل التراكمي مع تقريب الناتج
+
+SELECT CAST(AVG(gpa) AS INT) AS المتوسط_الحسابي
+FROM Students;
+
+-- اعادة صياغة الجنس F → Female و M → Male
+ 
+SELECT
+    student_name,
+    CASE 
+        WHEN gender = 'F' THEN 'Female'
+        WHEN gender = 'M' THEN 'Male'
+    END AS gender_full
+FROM Students;
+
+-- تحسين درجة الراسبين واضافة 5 درجات
+
+UPDATE Students
+SET gpa = gpa + 5
+WHERE gpa < 60;
